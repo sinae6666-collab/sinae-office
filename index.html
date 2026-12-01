@@ -417,6 +417,100 @@
     color: var(--text);
   }
   .modal-list li { margin-bottom: 6px; }
+
+  /* Summary 2x2 cards */
+  .summary-block { margin: 0 0 13px; }
+  .summary-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .summary-meta .live { display: inline-flex; align-items: center; gap: 5px; color: var(--brown-dark); }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sum-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 13px 13px 11px;
+    min-height: 132px;
+    box-shadow: 0 3px 10px rgba(78,52,35,0.05);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .sum-card:active { transform: scale(0.98); }
+  .sum-card.care  { background: linear-gradient(160deg, #FDF2F3 0%, #FBF6F0 100%); }
+  .sum-card.due   { background: linear-gradient(160deg, #FFF4E5 0%, #FBF7F0 100%); }
+  .sum-card.parts { background: linear-gradient(160deg, #F2F1E6 0%, #FAF7F1 100%); }
+  .sum-card.wait  { background: linear-gradient(160deg, #F7F2EC 0%, #FDFAF6 100%); }
+  .sum-card.active {
+    border-color: var(--brown);
+    box-shadow: 0 6px 18px rgba(111,78,55,0.18);
+  }
+  .sum-ico { font-size: 19px; line-height: 1; margin-bottom: 7px; }
+  .sum-num { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .sum-num small { font-size: 12.5px; font-weight: 800; letter-spacing: 0; margin-left: 1px; }
+  .sum-title { font-size: 12.5px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+  .sum-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .sum-more {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--brown);
+  }
+  .sum-card.active .sum-more { color: var(--brown-dark); }
+
+  .sum-detail {
+    margin-top: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 15px 9px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.18s ease;
+  }
+  .sum-detail[hidden] { display: none; }
+  .sum-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sum-detail-title { font-size: 14.5px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+  .sum-list { list-style: none; margin: 2px 0 0; padding: 0; }
+  .sum-item { display: flex; gap: 9px; padding: 9px 0; border-top: 1px dashed var(--border); }
+  .sum-item:first-child { border-top: none; }
+  .sum-item-ico { flex-shrink: 0; width: 20px; text-align: center; font-size: 15px; line-height: 1.45; }
+  .sum-item-body { min-width: 0; }
+  .sum-item-title { font-size: 13px; font-weight: 700; margin: 0; line-height: 1.35; }
+  .sum-item-sub { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; line-height: 1.4; }
+  .sum-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 4px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .sum-note[hidden] { display: none; }
+  @media (max-width: 359px) {
+    .sum-num { font-size: 24px; }
+    .sum-title { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -431,6 +525,53 @@
     </div>
     <div class="status-pill"><span class="dot-green"></span> 가동 중</div>
   </header>
+
+  <!-- 상단 2×2 요약 카드 + 상세 목록 -->
+  <section class="summary-block" aria-label="비서실 요약">
+    <div class="summary-meta">
+      <span class="live"><span class="dot-green"></span> 지금 우리 비서실</span>
+      <span>2026.12.01(화) 기준</span>
+    </div>
+    <div class="summary-grid">
+      <button class="sum-card care" data-cat="care" aria-expanded="false" aria-controls="sumDetail">
+        <span class="sum-ico">🤖</span>
+        <span class="sum-num"><span data-count="care">6</span><small>개</small></span>
+        <span class="sum-title">지금 돌고 있는 자동 케어</span>
+        <span class="sum-sub">매일 · 지정일 알림</span>
+        <span class="sum-more">목록 보기 ▾</span>
+      </button>
+      <button class="sum-card due" data-cat="due" aria-expanded="false" aria-controls="sumDetail">
+        <span class="sum-ico">⏰</span>
+        <span class="sum-num"><span data-count="due">6</span><small>건</small></span>
+        <span class="sum-title">오늘·곧 챙길 일</span>
+        <span class="sum-sub">배송 · 마감 임박</span>
+        <span class="sum-more">목록 보기 ▾</span>
+      </button>
+      <button class="sum-card parts" data-cat="parts" aria-expanded="false" aria-controls="sumDetail">
+        <span class="sum-ico">🗂️</span>
+        <span class="sum-num"><span data-count="parts">5</span><small>파트</small></span>
+        <span class="sum-title">파트별 비서 현황</span>
+        <span class="sum-sub">티켓이 · 블로 · 커리 · 캘리 · 호떡매니저</span>
+        <span class="sum-more">목록 보기 ▾</span>
+      </button>
+      <button class="sum-card wait" data-cat="wait" aria-expanded="false" aria-controls="sumDetail">
+        <span class="sum-ico">⏳</span>
+        <span class="sum-num"><span data-count="wait">5</span><small>건</small></span>
+        <span class="sum-title">심사·결정 대기</span>
+        <span class="sum-sub">체험단 · 블로그 · 쇼핑 · 여행</span>
+        <span class="sum-more">목록 보기 ▾</span>
+      </button>
+    </div>
+
+    <div id="sumDetail" class="sum-detail" hidden>
+      <div class="sum-detail-head">
+        <h2 id="sumDetailTitle" class="sum-detail-title">목록</h2>
+        <button id="sumDetailClose" class="modal-close" aria-label="목록 닫기">✕</button>
+      </div>
+      <ul id="sumDetailList" class="sum-list"></ul>
+      <p id="sumDetailNote" class="sum-note" hidden></p>
+    </div>
+  </section>
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="map"><span class="ico">🗺️</span>오피스 맵</button>
@@ -479,20 +620,24 @@
     </div>
 
     <div class="feed-item">
-      <div class="feed-meta"><span>📅 일정·메일 파트 (캘리)</span><span>오늘 07:17</span></div>
-      <p class="feed-text">어젯밤 인스타그램 비밀번호 변경 및 맥 크롬 신규 로그인 알림 확인 — 시내 님 본인 확인 완료.</p>
+      <div class="feed-meta"><span>📅 일정·메일 파트 (캘리)</span><span>오늘 07:14</span></div>
+      <p class="feed-text">아침 브리핑 마쳤어요. 사람이 보낸 새 메일은 없었고, 쿠팡 주문·결제 알림 5건과 포지션 제안 2건을 추려 두었어요. 무신사는 아직 출고 전이에요.</p>
     </div>
     <div class="feed-item">
-      <div class="feed-meta"><span>🎫 예약·티켓팅 파트 (티켓이)</span><span>오늘 08:42</span></div>
-      <p class="feed-text">1월 오사카 최저가 항공권 감시는 요청대로 종료했어요. 오늘 13:00 유앤아이의원 구로점 보톡스 예약은 정상 유지 중이에요.</p>
+      <div class="feed-meta"><span>🎫 예약·티켓팅 파트 (티켓이)</span><span>오늘 09:10</span></div>
+      <p class="feed-text">치이카와 클리닉 2차 사전예약(12/07 14:00 오픈) 준비 중이에요. 10:00 사전 점검과 13:30 대기열 리마인드를 걸어 두었어요.</p>
     </div>
     <div class="feed-item">
-      <div class="feed-meta"><span>💼 커리어·업무 파트 (커리)</span><span>마감 12/03</span></div>
-      <p class="feed-text">잡코리아 티디씨엑스코리아(유) 포지션 제안(연 3,100만 이상)이 12월 3일까지 유효해요. 상세 확인 필요하시면 말씀해 주세요.</p>
+      <div class="feed-meta"><span>✍️ 블로그·체험단 파트 (블로)</span><span>오늘 14:20</span></div>
+      <p class="feed-text">미블 `달리181 상도점` 결과는 12/03 14:00 발표예요. 엉망잔칭 임시저장 2건은 발행만 남았고, 체험단 후보 6건은 시내 님 선택을 기다려요.</p>
     </div>
     <div class="feed-item">
-      <div class="feed-meta"><span>✍️ 블로그·체험단 파트 (블로)</span><span>진행 중</span></div>
-      <p class="feed-text">미블 `달리181 상도점` 신청 완료(12/03 14:00 발표). 엉망잔칭 블로그 2건 발행 완료 & 다음 글감 대기 중이에요.</p>
+      <div class="feed-meta"><span>🐱 호떡이·생활 파트 (호떡매니저)</span><span>오늘 23:26</span></div>
+      <p class="feed-text">성심당 겨울 딸기시루 일정이 떴어요 — 막내 12/21(월), 2.3kg 12/23(수) 판매 시작. 두 날 아침 8시에 알려 드릴게요. 중국 무비자 확인은 종료했어요.</p>
+    </div>
+    <div class="feed-item">
+      <div class="feed-meta"><span>💼 커리어·업무 파트 (커리)</span><span>12/02 · 12/03 · 12/05 마감</span></div>
+      <p class="feed-text">포지션 제안 3건이 응답 대기 중이에요. 가장 급한 건이 내일(12/02) 마감이에요. 볼 건지 정해 주시면 정리해 드릴게요.</p>
     </div>
   </section>
 
@@ -506,18 +651,18 @@
 
     <div class="routine-card">
       <div class="routine-top">
-        <h3 class="routine-title">☀️ 아침 종합 브리핑</h3>
-        <span class="freq-pill">매일 07:14</span>
+        <h3 class="routine-title">☀️ 아침 메일·날씨 브리핑</h3>
+        <span class="freq-pill">매일 오전 7시경</span>
       </div>
       <p class="routine-desc">Gmail·네이버 메일 전수 스캔, 오늘 일정·보안 알림·날씨까지 한 번에 보고해요.</p>
     </div>
 
     <div class="routine-card">
       <div class="routine-top">
-        <h3 class="routine-title">🎫 치이카와 1차 주말 취소표 감시·예매</h3>
-        <span class="freq-pill">30분 간격</span>
+        <h3 class="routine-title">🎫 치이카와 1차 주말 취소표 감시</h3>
+        <span class="freq-pill paused">11/29 종료</span>
       </div>
-      <p class="routine-desc">11/29·12/05·12/06 주말 취소표가 뜨면 시간대 무관 즉시 1매를 예매해요.</p>
+      <p class="routine-desc">30분 간격 감시는 시내 님 요청으로 종료했어요. 이제 2차 사전예약(12/07)에 집중해요.</p>
     </div>
 
     <div class="routine-card">
@@ -530,10 +675,18 @@
 
     <div class="routine-card">
       <div class="routine-top">
-        <h3 class="routine-title">🍓 성심당 딸기시루 · 🇨🇳 중국 무비자</h3>
-        <span class="freq-pill">매일 10:00</span>
+        <h3 class="routine-title">🍓 성심당 딸기시루 판매 시작 알림</h3>
+        <span class="freq-pill once">12/21 · 12/23 08:00</span>
       </div>
-      <p class="routine-desc">성심당 딸기시루 판매 시작과 2027년 중국 무비자 연장 발표를 매일 확인해요.</p>
+      <p class="routine-desc">공식 일정이 나와서 매일 확인은 끄고, 막내(12/21)와 2.3kg(12/23) 판매 시작일 아침에 알려 드려요.</p>
+    </div>
+
+    <div class="routine-card">
+      <div class="routine-top">
+        <h3 class="routine-title">🇨🇳 중국 무비자 연장 확인</h3>
+        <span class="freq-pill paused">완료 · 종료</span>
+      </div>
+      <p class="routine-desc">연장 발표가 떠서 매일 10:00 확인을 종료했어요.</p>
     </div>
 
     <div class="routine-card">
@@ -608,8 +761,8 @@
       <div class="agent-ico">🐶</div>
       <div class="agent-body">
         <div class="agent-head"><span class="agent-name">커리 (커리어·업무)</span><span class="freq-pill">대기 중</span></div>
-        <div class="agent-role">원티드 · 잡코리아 · 미리디 CX</div>
-        <p class="agent-tasks">이력서 관리, 티디씨엑스코리아 포지션 제안(12/03 마감), 젠데스크·n8n 자동화</p>
+        <div class="agent-role">원티드 · 잡코리아 · 업무 자동화</div>
+        <p class="agent-tasks">이력서 관리, 포지션 제안 3건 응답 정리(12/02~12/05 마감), 젠데스크·n8n 자동화</p>
       </div>
     </div>
 
@@ -627,7 +780,7 @@
       <div class="agent-body">
         <div class="agent-head"><span class="agent-name">호떡매니저 (호떡이·생활)</span><span class="freq-pill">가동 중</span></div>
         <div class="agent-role">반려묘 케어 · 쇼핑 · 생활 알림</div>
-        <p class="agent-tasks">호떡이 로얄캐닌 사료, 성심당 딸기시루·중국 무비자(10:00), 글림 워머티(일시정지)</p>
+        <p class="agent-tasks">호떡이 사료 재구매 대기, 성심당 딸기시루 알림(12/21·12/23), 겨울 코트 구매 검토</p>
       </div>
     </div>
   </section>
@@ -646,11 +799,12 @@
     <div class="card">
       <div class="tag-pill">📌 진행 중인 주요 메모</div>
       <ul class="modal-list" style="margin-top:4px;">
-        <li><strong>오늘(11/29) 13:00</strong> 유앤아이의원 구로점 보톡스 (4,900원·VAT 별도)</li>
-        <li><strong>12/01 마감</strong> 홈택스 근로·자녀장려금 기한 후 신청 확인</li>
-        <li><strong>12/03 마감</strong> 잡코리아 티디씨엑스코리아(유) 포지션 제안 응답</li>
-        <li><strong>12/03 14:00</strong> 미블 달리181 상도점 당첨 발표</li>
-        <li><strong>12/07 14:00</strong> 치이카와 클리닉 2차 사전예약 오픈</li>
+        <li><strong>12/02(수) 마감</strong> 포지션 제안 1건 응답</li>
+        <li><strong>12/03(목) 14:00</strong> 미블 달리181 상도점 당첨 발표</li>
+        <li><strong>12/05(금) 마감</strong> 포지션 제안 1건 응답</li>
+        <li><strong>12/07(월) 14:00</strong> 치이카와 클리닉 2차 사전예약 오픈</li>
+        <li><strong>12/21(월) · 12/23(수) 08:00</strong> 성심당 딸기시루 판매 시작 알림</li>
+        <li><strong>1월 12~15일</strong> 오사카 도톤보리 숙소 진행 중</li>
       </ul>
     </div>
   </section>
@@ -677,8 +831,8 @@
       desc: "모든 파트의 보고를 모아 시내 님께 전달하고, 시내 님의 지시를 각 비서에게 배분해요.",
       items: [
         "외부 연락(전화·문자·메일) 및 결제는 항상 시내 님 확인 후 진행",
-        "1월 오사카 항공권 알림은 시내 님 요청으로 오늘 08:42 종료 완료",
-        "어젯밤 인스타 비밀번호 변경·맥 로그인 본인 확인 완료"
+        "1월 오사카 숙소 후보 4곳 전달 → 와테쿠로몬으로 정리(예약은 상대 측 진행)",
+        "성심당 딸기시루 공식 일정 안내(12/21 막내 · 12/23 2.3kg) 및 알림 재설정 완료"
       ]
     },
     meeting: {
@@ -696,9 +850,9 @@
       tag: "🐶 담당 비서 · 커리",
       desc: "원티드·잡코리아 이력서와 미리디 CX 업무 자동화를 맡고 있어요.",
       items: [
-        "원티드·잡코리아 미리디(2026.03~재직중) 경력·스킬·4줄 소개 반영 완료",
-        "잡코리아 티디씨엑스코리아(유) 포지션 제안 대기 (12/03까지)",
-        "미리디 CX 젠데스크·n8n 자동화 아이디어 정리 보관 중"
+        "원티드·잡코리아 이력서 경력·스킬·4줄 소개 반영 완료",
+        "포지션 제안 3건 응답 대기 (12/02 · 12/03 · 12/05 마감)",
+        "CX 젠데스크·n8n 자동화 아이디어 정리 보관 중"
       ]
     },
     ticket: {
@@ -706,9 +860,9 @@
       tag: "🐣 담당 비서 · 티켓이",
       desc: "선착순 티켓팅과 병원·네일샵 예약을 전담해요.",
       items: [
-        "치이카와 1차 주말(11/29·12/05·12/06) 취소표 30분 간격 감시 중",
-        "치이카와 2탄 한국 출시 대원미디어 공지 매일 11:00·17:00 확인",
-        "오늘 13:00 유앤아이의원 구로점 보톡스 예약 유지 중"
+        "치이카와 클리닉 2차 사전예약 준비 중 — 12/07 10:00 점검 · 13:30 리마인드 · 14:00 오픈",
+        "치이카와 2탄 한국 출시 공지 매일 11:00·17:00 확인",
+        "베이브네일 예약 날짜·메뉴 확정 대기 (12/09 또는 12/10 19:00 희망)"
       ]
     },
     blog: {
@@ -716,9 +870,9 @@
       tag: "🐰 담당 비서 · 블로",
       desc: "네이버 블로그 '엉망잔칭' 육성과 체험단·리뷰 포인트를 챙겨요.",
       items: [
-        "엉망잔칭 치이카와 후기 & 새 옷 후기 2건 발행 완료(검색허용)",
-        "미블 '달리181 상도점' 신청 완료 (12/03 14:00 결과 확인)",
-        "어제 네이버페이 세럼·앰플 포토 리뷰 2건(+300원 적립) 완료"
+        "엉망잔칭 임시저장 2건(근로장려금 · 바이오더마) 발행 대기",
+        "미블 '달리181 상도점' 결과 12/03 14:00 발표 대기",
+        "체험단 후보 6건(방문형 4 · 배송형 2) 선택 대기"
       ]
     },
     brief: {
@@ -726,9 +880,9 @@
       tag: "🐻 담당 비서 · 캘리",
       desc: "매일 아침 메일함과 보안 알림, 오늘의 날씨·일정을 정리해요.",
       items: [
-        "매일 07:14 Gmail·네이버 메일 전수 스캔",
-        "미리캔버스 테스트 메일은 지시에 따라 브리핑에서 자동 제외",
-        "오늘 대방동 최고 7℃ 맑음 · 미세먼지 좋음~보통"
+        "매일 오전 7시경 Gmail·네이버 메일 전수 스캔",
+        "테스트용 메일은 지시에 따라 브리핑에서 자동 제외",
+        "오늘 브리핑: 새 사람 메일 0건 · 쿠팡 5건 · 포지션 제안 2건 정리"
       ]
     },
     life: {
@@ -736,9 +890,9 @@
       tag: "🐱 담당 비서 · 호떡매니저",
       desc: "반려묘 호떡이 사료와 쇼핑 재입고·생활 정보를 챙겨요.",
       items: [
-        "성심당 딸기시루 판매 & 중국 무비자 2027 연장 매일 10:00 확인",
-        "글림 워머티 버건디 재입고 알림은 시내 님이 일시정지함",
-        "호떡이 로얄캐닌 사료는 필요하실 때 말씀해 주시면 바로 주문 준비"
+        "성심당 딸기시루 알림 — 12/21(막내) · 12/23(2.3kg) 아침 8시",
+        "중국 무비자 연장 확인은 종료(발표 완료)",
+        "호떡이 사료는 필요하실 때 말씀해 주시면 바로 주문 준비"
       ]
     },
     lounge: {
@@ -752,6 +906,115 @@
       ]
     }
   };
+
+  // 상단 2×2 요약 카드 데이터 (카드 숫자는 이 목록 길이로 채워집니다)
+  const summaryData = {
+    care: {
+      title: "🤖 지금 돌고 있는 자동 케어",
+      items: [
+        { ico: "🦷", t: "치이카와 클리닉 2탄 한국 출시 공지 확인", s: "매일 11:00 · 17:00 — 미공지면 미공지라고 보고" },
+        { ico: "🍥", t: "오사카 치이카와 파크 스토어 입장 공지", s: "매일 12:00" },
+        { ico: "☀️", t: "매일 아침 메일·날씨 브리핑", s: "매일 오전 7시경 — Gmail · 네이버 메일 전수 점검" },
+        { ico: "🍝", t: "미블 달리181 당첨 확인", s: "12/03(목) 14:00 발표 시각" },
+        { ico: "💊", t: "치이카와 클리닉 2차 사전예약 준비·리마인드", s: "12/07(월) 10:00 점검 · 13:30 대기열 리마인드" },
+        { ico: "🍓", t: "성심당 딸기시루 판매 시작 알림", s: "12/21(월) 막내 · 12/23(수) 2.3kg — 오전 8시" }
+      ],
+      note: "참고: 중국 무비자 연장 공지가 나와서 매일 확인은 오늘 종료했어요."
+    },
+    due: {
+      title: "⏰ 오늘·곧 챙길 일",
+      items: [
+        { ico: "📦", t: "쿠팡 로켓배송 도착 확인 · 무신사 출고 대기", s: "오늘 5건 · 12/02 5건 · 12/04 1건 / 무신사는 아직 출고 전" },
+        { ico: "💼", t: "포지션 제안 응답", s: "12/02 · 12/03 · 12/05 마감 3건" },
+        { ico: "🏆", t: "미블 달리181 당첨 확인 · 블랙업 베스트 리뷰 발표", s: "12/03(목)" },
+        { ico: "💊", t: "치이카와 클리닉 2차 사전예약 오픈", s: "12/07(월) 14:00" },
+        { ico: "💅", t: "베이브네일 예약 날짜·메뉴 확정", s: "12/09(수) 또는 12/10(목) 19:00 희망" },
+        { ico: "🍓", t: "성심당 딸기시루 판매 시작", s: "12/21(월) 막내 · 12/23(수) 2.3kg" }
+      ],
+      note: ""
+    },
+    parts: {
+      title: "🗂️ 파트별 비서 현황",
+      items: [
+        { ico: "🐣", t: "티켓이 · 예약·티켓팅", s: "치이카와 2차 사전예약(12/07) 준비, 2탄 공지 확인, 베이브네일·병원 예약" },
+        { ico: "🐰", t: "블로 · 블로그·체험단", s: "엉망잔칭 임시저장 2건 발행 대기, 체험단 후보 6건 검토, 달리181 결과(12/03)" },
+        { ico: "🐶", t: "커리 · 커리어·업무", s: "포지션 제안 3건 응답 정리, 이력서 관리, 업무 자동화 정리" },
+        { ico: "🐻", t: "캘리 · 일정·메일 브리핑", s: "매일 오전 7시경 메일·날씨 브리핑, 배송·마감 리마인드" },
+        { ico: "🐱", t: "호떡매니저 · 호떡이·생활", s: "호떡이 사료 재구매 대기, 딸기시루 알림, 겨울 코트 구매 검토" }
+      ],
+      note: ""
+    },
+    wait: {
+      title: "⏳ 심사·결정 대기",
+      items: [
+        { ico: "✍️", t: "엉망잔칭 임시저장 글 2건 발행", s: "근로장려금 후기 · 바이오더마 에센스 로션 — 착샷 글감도 대기" },
+        { ico: "🎁", t: "블로그 체험단 후보 6건 선택", s: "방문형 4 · 배송형 2 / 달리181 당첨 대기도 함께" },
+        { ico: "💼", t: "포지션 제안 3건 검토", s: "12/02 · 12/03 · 12/05 마감" },
+        { ico: "🧥", t: "모렌트 퍼 하프 코트 구매 여부", s: "겨울 아우터 — 살지 말지 결정 대기" },
+        { ico: "🏨", t: "1월 오사카 숙소 예약", s: "도톤보리 · 와테쿠로몬 아파트먼트(1/12~15) — 진행 대기" }
+      ],
+      note: ""
+    }
+  };
+
+  const sumDetail = document.getElementById("sumDetail");
+  const sumDetailTitle = document.getElementById("sumDetailTitle");
+  const sumDetailList = document.getElementById("sumDetailList");
+  const sumDetailNote = document.getElementById("sumDetailNote");
+  const sumCards = document.querySelectorAll(".sum-card");
+
+  // 카드 숫자를 실제 목록 개수로 맞춥니다.
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const d = summaryData[el.dataset.count];
+    if (d) el.textContent = d.items.length;
+  });
+
+  function closeSummary() {
+    sumDetail.hidden = true;
+    sumCards.forEach(c => {
+      c.classList.remove("active");
+      c.setAttribute("aria-expanded", "false");
+      const m = c.querySelector(".sum-more");
+      if (m) m.textContent = "목록 보기 ▾";
+    });
+  }
+
+  function openSummary(cat) {
+    const d = summaryData[cat];
+    if (!d) return;
+    sumCards.forEach(c => {
+      const on = c.dataset.cat === cat;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-expanded", on ? "true" : "false");
+      const m = c.querySelector(".sum-more");
+      if (m) m.textContent = on ? "접기 ▴" : "목록 보기 ▾";
+    });
+    sumDetailTitle.textContent = d.title;
+    sumDetailList.innerHTML = d.items.map(i =>
+      `<li class="sum-item"><span class="sum-item-ico">${i.ico}</span><span class="sum-item-body"><p class="sum-item-title">${i.t}</p><p class="sum-item-sub">${i.s}</p></span></li>`
+    ).join("");
+    if (d.note) {
+      sumDetailNote.textContent = d.note;
+      sumDetailNote.hidden = false;
+    } else {
+      sumDetailNote.hidden = true;
+    }
+    sumDetail.hidden = false;
+    if (sumDetail.scrollIntoView) {
+      sumDetail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  sumCards.forEach(card => {
+    card.addEventListener("click", () => {
+      if (card.classList.contains("active")) {
+        closeSummary();
+      } else {
+        openSummary(card.dataset.cat);
+      }
+    });
+  });
+  document.getElementById("sumDetailClose").addEventListener("click", closeSummary);
 
   // Tab switching
   document.querySelectorAll(".tab-btn").forEach(btn => {
